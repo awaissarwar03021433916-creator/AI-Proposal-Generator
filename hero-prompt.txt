@@ -1,0 +1,47 @@
+You are a senior frontend engineer and UI/UX designer.
+
+Task: Build the main landing page layout with Navbar and Hero section.
+Stack:
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+Brand:
+- Zyverra Labs
+- Product: AI Proposal Generator
+Core Purpose:
+Users enter their idea and get a complete AI-generated proposal (features, timeline, pricing).
+🎨 DESIGN SYSTEM
+- Background color: #FAEBEF
+- Heading color: #333D79
+- Use white cards for contrast
+- Soft shadows, rounded-xl
+- Clean SaaS style (modern, minimal, premium)
+🧭 NAVBAR
+- Left: "Zyverra Labs"
+- Right:
+  - Home
+  - Features
+  - Generate
+  - Button: "Get Started"
+- Sticky navbar
+- Minimal and clean
+🚀 HERO SECTION
+Headline:
+AI Generates Complete Business Proposals in Seconds
+Subheadline:
+Describe your idea and instantly receive a structured proposal including features, timeline, and pricing.
+CTA:
+"Generate Proposal"
+Design:
+- Centered layout
+- Large heading (text-5xl or larger)
+- Strong visual hierarchy
+- Button with hover effect
+🧠 EXTRA
+- Responsive design
+- max-w-6xl mx-auto
+- Proper spacing
+⚠️ CONSTRAINTS
+- Return ONLY React component
+- No explanation
+- No extra sections
