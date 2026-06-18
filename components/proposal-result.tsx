@@ -369,6 +369,9 @@ export default function ProposalResult({
       }
 
       pdf.save(safeFileName());
+
+      // Clear the displayed proposal 3s after the download completes.
+      setTimeout(() => onBack?.(), 3000);
     } finally {
       setDownloading(false);
     }
