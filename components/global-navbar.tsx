@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./theme-provider";
@@ -14,16 +14,45 @@ const NAV_LINKS = [
   { label: "Contact",  href: "#"          },
 ] as const;
 
+// Brand logo mark — matches the browser-tab icon.
+function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`flex size-8 items-center justify-center rounded-lg shadow-[0_2px_8px_rgba(0,0,0,0.18)] ${className}`}
+      style={{ backgroundImage: "linear-gradient(135deg, #333D79 0%, #5A66B0 55%, #C26C8E 100%)" }}
+    >
+      <svg viewBox="0 0 64 64" className="size-5" fill="none">
+        <path d="M20 20H44V25.5L29 43.5H44V49H20V43.5L35 25.5H20V20Z" fill="white" />
+      </svg>
+    </span>
+  );
+}
+
 export default function GlobalNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { theme, toggle }       = useTheme();
+
+  // Drive the frosted-glass intensity from scroll position.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header
       className="sticky top-0 z-50 w-full"
       style={{
-        backgroundColor: H,
-        boxShadow: "0 1px 0 rgba(255,255,255,0.06) inset, 0 4px 24px rgba(51,61,121,0.32), 0 1px 4px rgba(0,0,0,0.12)",
+        backgroundColor: scrolled ? "rgba(51,61,121,0.72)" : "rgba(51,61,121,0.42)",
+        backdropFilter:       "blur(18px) saturate(170%)",
+        WebkitBackdropFilter: "blur(18px) saturate(170%)",
+        borderBottom: `1px solid rgba(255,255,255,${scrolled ? 0.14 : 0.07})`,
+        boxShadow: scrolled
+          ? "0 8px 32px rgba(51,61,121,0.30), 0 1px 0 rgba(255,255,255,0.08) inset"
+          : "0 1px 0 rgba(255,255,255,0.06) inset",
+        transition: "background-color 350ms ease, box-shadow 350ms ease, border-color 350ms ease",
       }}
     >
       <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-6 lg:px-8">
@@ -31,9 +60,12 @@ export default function GlobalNavbar() {
         {/* Brand */}
         <Link
           href="/"
-          className="text-[1.15rem] font-bold tracking-tight text-white transition-opacity duration-150 hover:opacity-90"
+          className="group flex items-center gap-2.5 transition-opacity duration-150 hover:opacity-95"
         >
-          Zyverra Labs
+          <LogoMark className="transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3" />
+          <span className="text-[1.15rem] font-bold tracking-tight text-white">
+            Zyverra Labs
+          </span>
         </Link>
 
         {/* Desktop nav */}
@@ -113,7 +145,9 @@ export default function GlobalNavbar() {
         <div
           className="border-t border-[rgba(255,255,255,0.1)] px-6 pb-6 pt-5 md:hidden"
           style={{
-            backgroundColor: H,
+            backgroundColor:      "rgba(51,61,121,0.82)",
+            backdropFilter:       "blur(18px) saturate(170%)",
+            WebkitBackdropFilter: "blur(18px) saturate(170%)",
             boxShadow: "0 12px 32px rgba(51,61,121,0.35)",
           }}
         >

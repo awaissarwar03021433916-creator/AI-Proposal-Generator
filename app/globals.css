@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-sora);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -127,25 +127,37 @@
   html {
     @apply font-sans;
   }
+  /* All headings use the display typeface (Sora) automatically. */
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* ── Zyverra Labs design tokens ──────────────────────────────────────────── */
 :root {
   --zl-page-bg:    #FAEBEF;
   --zl-surface:    #ffffff;
+  --zl-surface-2:  #f7f8fc;
   --zl-text:       #333D79;
   --zl-text-muted: rgba(51, 61, 121, 0.60);
   --zl-faint:      rgba(51, 61, 121, 0.07);
   --zl-border:     #e5e7eb;
+  /* Brand accent — used for dots, icons & small accents that need contrast. */
+  --zl-accent:     #333D79;
 }
 
 .dark {
-  --zl-page-bg:    #0d0f1a;
-  --zl-surface:    #111827;
-  --zl-text:       #e2e8f0;
-  --zl-text-muted: #94a3b8;
-  --zl-faint:      rgba(255, 255, 255, 0.06);
-  --zl-border:     #4b5563;
+  /* Deep, indigo-tinted near-black — premium, not flat gray. */
+  --zl-page-bg:    #090b13;
+  --zl-surface:    #141826;
+  --zl-surface-2:  #1b2133;
+  --zl-text:       #e7ebf5;
+  --zl-text-muted: #9aa6c0;
+  --zl-faint:      rgba(124, 138, 220, 0.10);
+  --zl-border:     rgba(255, 255, 255, 0.09);
+  /* Lighter indigo so brand accents stay visible on dark surfaces. */
+  --zl-accent:     #9aa6f5;
 }
 
 /* ── Smooth theme transition ─────────────────────────────────────────────── */
@@ -157,4 +169,32 @@
     color            250ms ease,
     border-color     250ms ease !important;
   transition-delay: 0ms !important;
+}
+
+/* ── Toast (success popup) ───────────────────────────────────────────────── */
+@keyframes zl-toast-in {
+  from { opacity: 0; transform: translate(-50%, -14px) scale(0.96); }
+  to   { opacity: 1; transform: translate(-50%, 0)      scale(1);    }
+}
+
+/* ── Print: render only the proposal card, nothing else ──────────────────── */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #zl-printable,
+  #zl-printable * {
+    visibility: visible !important;
+  }
+  #zl-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  @page {
+    margin: 0.5in;
+  }
 }

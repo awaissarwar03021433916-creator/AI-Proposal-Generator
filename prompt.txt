@@ -1,0 +1,43 @@
+Transform the homepage hero section into a premium modern AI SaaS experience WITHOUT breaking existing functionality.
+Goals:
+- Create strong visual impact
+- Make users instantly impressed
+- Keep Zyverra Labs branding
+Enhancements:
+1. Hero Section:
+- Add premium gradient background effects
+- Add animated glow/orb elements
+- Improve headline hierarchy and spacing
+- Add stronger CTA section
+2. Visual Elements:
+- Add modern SaaS-style dashboard preview
+- Add floating glassmorphism cards
+- Add AI/workflow visual feel
+3. Animations:
+- Use Framer Motion ONLY
+- Smooth fade-up animations
+- Floating micro interactions
+- Smooth hover transitions
+4. Layout:
+- Keep responsive
+- Keep existing structure
+- Improve spacing and visual balance
+Design Style:
+- Premium AI SaaS
+- Modern startup landing page
+- Elegant and trustworthy
+IMPORTANT TECH CONSTRAINTS:
+- Use ONLY production-safe Tailwind classes
+- Use ONLY hex/rgb/rgba colors
+- Do NOT use:
+  - lab()
+  - oklab()
+  - oklch()
+  - color-mix()
+- Keep PDF export compatibility
+- Keep dark mode compatibility
+Important:
+- Do NOT change functionality
+- Do NOT break responsiveness
+- Do NOT rewrite unnecessary code
+Return only updated relevant code.

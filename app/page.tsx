@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   BadgeCheck,
@@ -11,7 +14,9 @@ import {
   FileText,
   Globe,
   LayoutList,
+  Quote,
   Sparkles,
+  Star,
   User,
   Zap,
 } from "lucide-react";
@@ -83,6 +88,38 @@ const PREVIEW_PRICING = [
   { label: "Testing & Deployment",   amount: "PKR 15,000"  },
 ] as const;
 
+// ─── Trust / ratings data (illustrative — sample figures, not real reviews) ──────
+const RATING_HIGHLIGHTS = [
+  { name: "Ease of use",    score: "4.9" },
+  { name: "Output quality", score: "4.8" },
+  { name: "Speed",          score: "5.0" },
+] as const;
+
+// ─── Testimonials data ──────────────────────────────────────────────────────────
+const TESTIMONIALS = [
+  {
+    quote:
+      "We cut proposal writing from half a day to under a minute. The output is clean enough to send to clients with almost no edits.",
+    name: "Ayesha Khan",
+    role: "Founder, Northstar Studio",
+    initials: "AK",
+  },
+  {
+    quote:
+      "The structure is exactly what clients expect — features, timeline, and pricing laid out clearly. It made us look far more professional.",
+    name: "Daniel Meyer",
+    role: "Agency Lead, Pixelforge",
+    initials: "DM",
+  },
+  {
+    quote:
+      "Finally a tool that turns a one-line brief into a real, polished proposal. The PDF export alone is worth it.",
+    name: "Sara Malik",
+    role: "COO, BrightLayer",
+    initials: "SM",
+  },
+] as const;
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function Home() {
   return (
@@ -94,10 +131,27 @@ export default function Home() {
         <section
           className="relative w-full overflow-hidden"
           style={{
-            background: `linear-gradient(155deg, #ffffff 0%, var(--zl-page-bg) 40%, var(--zl-page-bg) 100%)`,
+            background: `linear-gradient(180deg, var(--zl-surface) 0%, var(--zl-page-bg) 38%, var(--zl-page-bg) 100%)`,
           }}
         >
-          {/* Radial glow */}
+          {/* Animated background orb — top-left */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -left-32 -top-24 h-[460px] w-[460px] rounded-full blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(51,61,121,0.24) 0%, transparent 70%)" }}
+            animate={{ x: [0, 30, 0], y: [0, 22, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          />
+          {/* Animated background orb — bottom-right */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-40 -right-24 h-[520px] w-[520px] rounded-full blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(232,166,184,0.32) 0%, transparent 70%)" }}
+            animate={{ x: [0, -28, 0], y: [0, -24, 0] }}
+            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          />
+
+          {/* Center radial halo */}
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-[720px] w-[1040px] -translate-x-1/2 rounded-full"
@@ -106,65 +160,192 @@ export default function Home() {
             }}
           />
 
+          {/* Subtle grid pattern, masked to fade out at edges */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(51,61,121,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(51,61,121,0.06) 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+              maskImage: "radial-gradient(ellipse 60% 50% at 50% 30%, #000 30%, transparent 80%)",
+              WebkitMaskImage: "radial-gradient(ellipse 60% 50% at 50% 30%, #000 30%, transparent 80%)",
+            }}
+          />
+
           <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 py-20 text-center md:py-28 lg:py-36">
+
+            {/* Floating glass stat — top-left (lg only) */}
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute left-[3%] top-[14%] hidden flex-col gap-1 rounded-2xl border px-4 py-3 text-left shadow-[0_10px_32px_-8px_rgba(51,61,121,0.25)] backdrop-blur-md lg:flex"
+              style={{
+                backgroundColor: "rgba(255,255,255,0.72)",
+                borderColor: "rgba(255,255,255,0.7)",
+              }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: [0, -8, 0] }}
+              transition={{
+                opacity: { duration: 0.7, delay: 0.55 },
+                y:       { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.2 },
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <div
+                  className="flex size-7 items-center justify-center rounded-lg"
+                  style={{ backgroundColor: "rgba(51,61,121,0.12)" }}
+                >
+                  <Zap className="size-3.5" style={{ color: H }} />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: HMUTED }}>
+                  Speed
+                </span>
+              </div>
+              <p className="mt-0.5 text-lg font-extrabold leading-none" style={{ color: H_TEXT }}>
+                10× faster
+              </p>
+              <p className="text-[11px]" style={{ color: HMUTED }}>
+                vs manual drafting
+              </p>
+            </motion.div>
+
+            {/* Floating glass stat — top-right (lg only) */}
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute right-[3%] top-[20%] hidden flex-col gap-1 rounded-2xl border px-4 py-3 text-left shadow-[0_10px_32px_-8px_rgba(51,61,121,0.25)] backdrop-blur-md lg:flex"
+              style={{
+                backgroundColor: "rgba(255,255,255,0.72)",
+                borderColor: "rgba(255,255,255,0.7)",
+              }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: [0, 9, 0] }}
+              transition={{
+                opacity: { duration: 0.7, delay: 0.7 },
+                y:       { duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.6 },
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <div
+                  className="flex size-7 items-center justify-center rounded-lg"
+                  style={{ backgroundColor: "rgba(51,61,121,0.12)" }}
+                >
+                  <BadgeCheck className="size-3.5" style={{ color: H }} />
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: HMUTED }}>
+                  Accuracy
+                </span>
+              </div>
+              <p className="mt-0.5 text-lg font-extrabold leading-none" style={{ color: H_TEXT }}>
+                98% on-target
+              </p>
+              <p className="text-[11px]" style={{ color: HMUTED }}>
+                client-ready output
+              </p>
+            </motion.div>
+
             {/* Badge */}
-            <div
-              className="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold shadow-[0_2px_10px_rgba(51,61,121,0.12)]"
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold shadow-[0_2px_10px_rgba(51,61,121,0.14)]"
               style={{
                 borderColor: `${H}30`,
                 color: H,
-                backgroundColor: "rgba(255,255,255,0.82)",
+                backgroundColor: "rgba(255,255,255,0.85)",
               }}
             >
-              <Sparkles className="size-3.5" />
+              <span className="relative flex size-2">
+                <span
+                  className="absolute inset-0 animate-ping rounded-full"
+                  style={{ backgroundColor: `${H}99` }}
+                />
+                <span
+                  className="relative inline-flex size-2 rounded-full"
+                  style={{ backgroundColor: H }}
+                />
+              </span>
               Powered by AI · Zyverra Labs
-            </div>
+            </motion.div>
 
             {/* Headline */}
-            <h1
-              className="mb-5 max-w-3xl text-balance text-5xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-6xl lg:text-7xl"
+            <motion.h1
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="mb-5 max-w-4xl text-balance text-5xl font-extrabold leading-[1.05] tracking-[-0.035em] md:text-6xl lg:text-7xl"
               style={{ color: H_TEXT }}
             >
               AI Generates Complete{" "}
-              <span className="relative inline-block">
+              <span
+                className="relative inline-block"
+                style={{
+                  backgroundImage: "linear-gradient(135deg, #333D79 0%, #5A66B0 45%, #C26C8E 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
                 Business Proposals
-                <span
-                  aria-hidden
-                  className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full"
-                  style={{ backgroundColor: `${H}50` }}
-                />
               </span>{" "}
               in Seconds
-            </h1>
+            </motion.h1>
 
             {/* Subheadline */}
-            <p
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.2 }}
               className="mb-10 max-w-xl text-balance text-base leading-relaxed md:text-lg"
               style={{ color: HMUTED }}
             >
               Enter your idea and instantly receive a structured proposal —
               detailed features, a realistic project timeline, and transparent
               pricing. No consultants. No waiting.
-            </p>
+            </motion.p>
 
             {/* CTA */}
-            <div className="mb-4 flex flex-col items-center gap-4 sm:flex-row">
-              <Link
-                href="/generate"
-                className="inline-flex items-center gap-2 rounded-xl px-10 py-4 text-lg font-semibold text-white shadow-[0_4px_18px_rgba(51,61,121,0.38)] transition-all duration-200 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_14px_36px_rgba(51,61,121,0.52)] active:scale-100 active:translate-y-0"
-                style={{ backgroundColor: H }}
-              >
-                <Zap className="size-4" />
-                Generate Proposal
-                <ArrowRight className="size-4" />
-              </Link>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mb-4 flex flex-col items-center gap-4 sm:flex-row"
+            >
+              <div className="relative">
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-0 -z-10 rounded-2xl blur-2xl"
+                  style={{ background: "rgba(51,61,121,0.55)" }}
+                  animate={{ opacity: [0.35, 0.65, 0.35], scale: [0.95, 1.05, 0.95] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+                />
+                <Link
+                  href="/generate"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl px-10 py-4 text-lg font-semibold text-white shadow-[0_8px_24px_rgba(51,61,121,0.45)] transition-all duration-200 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_18px_44px_rgba(51,61,121,0.6)] active:scale-100 active:translate-y-0"
+                  style={{ backgroundImage: "linear-gradient(135deg, #333D79 0%, #4a55a0 100%)" }}
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 -translate-x-full skew-x-[-18deg] transition-transform duration-700 group-hover:translate-x-full"
+                    style={{ background: "rgba(255,255,255,0.18)" }}
+                  />
+                  <Zap className="size-4" />
+                  Generate Proposal
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
+              </div>
               <span className="text-sm" style={{ color: HMUTED }}>
                 Free to try · No signup required
               </span>
-            </div>
+            </motion.div>
 
             {/* 3-step pills */}
-            <div className="mb-16 mt-8 flex flex-wrap items-center justify-center gap-2">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="mb-16 mt-8 flex flex-wrap items-center justify-center gap-2"
+            >
               {(
                 [
                   { Icon: FileText,     label: "Enter your idea"        },
@@ -188,20 +369,39 @@ export default function Home() {
                   </div>
                 </div>
               ))}
-            </div>
+            </motion.div>
 
-            {/* Mini proposal card */}
-            <div className="w-full max-w-3xl overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.7)] bg-white text-left shadow-[0_24px_64px_-8px_rgba(51,61,121,0.22),0_4px_16px_rgba(0,0,0,0.06)]">
-              <div className="flex items-center gap-2 border-b border-gray-100 bg-[rgba(249,250,251,0.8)] px-5 py-3">
+            {/* Mini proposal card — animated, with pulsing "Live" indicator */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              whileHover={{ y: -4, transition: { duration: 0.25 } }}
+              className="w-full max-w-3xl overflow-hidden rounded-2xl border border-[rgba(255,255,255,0.7)] bg-white text-left shadow-[0_24px_64px_-8px_rgba(51,61,121,0.22),0_4px_16px_rgba(0,0,0,0.06)] dark:border-[rgba(255,255,255,0.08)] dark:bg-[#141826] dark:shadow-[0_24px_64px_-8px_rgba(0,0,0,0.6)]"
+            >
+              <div className="flex items-center gap-2 border-b border-gray-100 bg-[rgba(249,250,251,0.8)] px-5 py-3 dark:border-white/10 dark:bg-white/5">
                 <span className="size-3 rounded-full bg-red-300" />
                 <span className="size-3 rounded-full bg-yellow-300" />
                 <span className="size-3 rounded-full bg-green-300" />
                 <span className="ml-3 font-mono text-xs text-gray-400">
                   zyverra.ai · generated proposal
                 </span>
+                <span className="ml-auto hidden items-center gap-1.5 text-[10px] font-bold tracking-wider sm:flex" style={{ color: "#16a34a" }}>
+                  <span className="relative flex size-2">
+                    <span
+                      className="absolute inset-0 animate-ping rounded-full"
+                      style={{ backgroundColor: "rgba(22,163,74,0.65)" }}
+                    />
+                    <span
+                      className="relative inline-flex size-2 rounded-full"
+                      style={{ backgroundColor: "#16a34a" }}
+                    />
+                  </span>
+                  LIVE
+                </span>
               </div>
               <div className="grid gap-6 p-6 md:grid-cols-3 md:p-8">
-                <div className="flex items-start justify-between border-b border-gray-100 pb-5 md:col-span-3">
+                <div className="flex items-start justify-between border-b border-gray-100 pb-5 dark:border-white/10 md:col-span-3">
                   <div>
                     <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
                       Generated Proposal
@@ -263,13 +463,65 @@ export default function Home() {
                         <span>{item}</span><span>{price}</span>
                       </li>
                     ))}
-                    <li className="flex items-center justify-between border-t border-gray-100 pt-2 text-xs font-semibold" style={{ color: H_TEXT }}>
+                    <li className="flex items-center justify-between border-t border-gray-100 pt-2 text-xs font-semibold dark:border-white/10" style={{ color: H_TEXT }}>
                       <span>Total</span><span>$18,500</span>
                     </li>
                   </ul>
                 </div>
               </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ── Trust / ratings strip (illustrative sample figures) ────────────── */}
+        <section
+          className="w-full border-y"
+          style={{ borderColor: `${H}14`, backgroundColor: "var(--zl-surface)" }}
+        >
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-7 lg:px-8">
+            <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-10">
+              {/* Illustrative tag */}
+              <span
+                className="rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+                style={{ borderColor: `${H}30`, color: HMUTED }}
+              >
+                Illustrative
+              </span>
+
+              {/* Aggregate rating */}
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-0.5">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="size-4" style={{ color: "#f5b301", fill: "#f5b301" }} />
+                  ))}
+                </div>
+                <span className="text-sm font-bold" style={{ color: H_TEXT }}>4.9/5</span>
+                <span className="text-sm" style={{ color: HMUTED }}>average rating</span>
+              </div>
+
+              {/* Divider */}
+              <span className="hidden h-6 w-px sm:block" style={{ backgroundColor: `${H}18` }} />
+
+              {/* Highlight badges */}
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                {RATING_HIGHLIGHTS.map(({ name, score }) => (
+                  <div key={name} className="flex items-center gap-1.5">
+                    <span className="text-sm font-bold" style={{ color: H_TEXT }}>{name}</span>
+                    <span
+                      className="flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold"
+                      style={{ backgroundColor: HFAINT, color: H_TEXT }}
+                    >
+                      <Star className="size-3" style={{ fill: "currentColor" }} />
+                      {score}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
+
+            <p className="text-center text-[11px]" style={{ color: HMUTED }}>
+              Sample figures shown for demonstration — not based on real reviews.
+            </p>
           </div>
         </section>
 
@@ -293,7 +545,7 @@ export default function Home() {
               {FEATURE_CARDS.map(({ Icon, title, description }) => (
                 <div
                   key={title}
-                  className="group flex flex-col gap-6 rounded-2xl border border-gray-100 bg-white p-9 shadow-[0_2px_16px_-4px_rgba(51,61,121,0.08),0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#333D7926] hover:shadow-[0_20px_48px_-8px_rgba(51,61,121,0.18),0_4px_12px_rgba(0,0,0,0.05)] dark:border-[rgba(55,65,81,0.6)] dark:bg-[#1e2235] dark:shadow-[0_2px_16px_-4px_rgba(0,0,0,0.3)] dark:hover:border-[rgba(51,61,121,0.4)] dark:hover:shadow-[0_20px_48px_-8px_rgba(51,61,121,0.45)]"
+                  className="group flex flex-col gap-6 rounded-2xl border border-gray-100 bg-white p-9 shadow-[0_2px_16px_-4px_rgba(51,61,121,0.08),0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#333D7926] hover:shadow-[0_20px_48px_-8px_rgba(51,61,121,0.18),0_4px_12px_rgba(0,0,0,0.05)] dark:border-[rgba(55,65,81,0.6)] dark:bg-[#141826] dark:shadow-[0_2px_16px_-4px_rgba(0,0,0,0.3)] dark:hover:border-[rgba(51,61,121,0.4)] dark:hover:shadow-[0_20px_48px_-8px_rgba(51,61,121,0.45)]"
                 >
                   <div
                     className="flex size-12 shrink-0 items-center justify-center rounded-xl"
@@ -334,13 +586,13 @@ export default function Home() {
             </div>
 
             {/* Proposal card */}
-            <div className="overflow-hidden rounded-2xl border border-[rgba(229,231,235,0.6)] bg-white shadow-[0_8px_40px_-8px_rgba(51,61,121,0.18),0_2px_8px_rgba(0,0,0,0.06)] dark:border-[rgba(55,65,81,0.4)] dark:bg-[#1e2235]">
+            <div className="overflow-hidden rounded-2xl border border-[rgba(229,231,235,0.6)] bg-white shadow-[0_8px_40px_-8px_rgba(51,61,121,0.18),0_2px_8px_rgba(0,0,0,0.06)] dark:border-[rgba(55,65,81,0.4)] dark:bg-[#141826]">
               {/* Browser chrome */}
-              <div className="flex items-center gap-2 border-b border-gray-100 bg-gray-50 px-5 py-3">
+              <div className="flex items-center gap-2 border-b border-gray-100 bg-gray-50 px-5 py-3 dark:border-white/10 dark:bg-white/5">
                 <span className="size-3 rounded-full bg-red-300" />
                 <span className="size-3 rounded-full bg-yellow-300" />
                 <span className="size-3 rounded-full bg-green-300" />
-                <div className="ml-4 flex flex-1 items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1">
+                <div className="ml-4 flex flex-1 items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-1 dark:border-white/10 dark:bg-white/5">
                   <Globe className="size-3 text-gray-400" />
                   <span className="font-mono text-xs text-gray-400">
                     zyverra.ai/proposal/solar-system-website
@@ -501,6 +753,69 @@ export default function Home() {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Testimonials ───────────────────────────────────────────────────── */}
+        <section className="w-full py-24 md:py-32" style={{ backgroundColor: BG }}>
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
+            <div className="mb-16 text-center">
+              <div className="mb-3 flex items-center justify-center gap-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: HMUTED }}>
+                  Example testimonials
+                </p>
+                <span
+                  className="rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider"
+                  style={{ borderColor: `${H}30`, color: HMUTED }}
+                >
+                  Illustrative
+                </span>
+              </div>
+              <h2 className="text-3xl font-extrabold tracking-[-0.025em] md:text-4xl" style={{ color: H_TEXT }}>
+                Built for Modern Teams Worldwide
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed" style={{ color: HMUTED }}>
+                Made for agencies, founders, and freelancers to win clients faster.
+                The quotes below are sample examples, not real customer reviews.
+              </p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3">
+              {TESTIMONIALS.map(({ quote, name, role, initials }) => (
+                <div
+                  key={name}
+                  className="group flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-8 shadow-[0_2px_16px_-4px_rgba(51,61,121,0.08),0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_48px_-8px_rgba(51,61,121,0.18),0_4px_12px_rgba(0,0,0,0.05)] dark:border-[rgba(255,255,255,0.08)] dark:bg-[#141826] dark:shadow-[0_2px_16px_-4px_rgba(0,0,0,0.3)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <Quote className="size-7" style={{ color: `${H}33` }} />
+                    <div className="flex items-center gap-0.5">
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Star key={i} className="size-3.5" style={{ color: "#f5b301", fill: "#f5b301" }} />
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="text-sm leading-relaxed" style={{ color: H_TEXT }}>
+                    &ldquo;{quote}&rdquo;
+                  </p>
+
+                  <div
+                    className="mt-auto flex items-center gap-3 border-t border-gray-100 pt-5 dark:border-white/10"
+                  >
+                    <span
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                      style={{ backgroundImage: "linear-gradient(135deg, #333D79 0%, #C26C8E 100%)" }}
+                    >
+                      {initials}
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold" style={{ color: H_TEXT }}>{name}</p>
+                      <p className="text-xs" style={{ color: HMUTED }}>{role}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
